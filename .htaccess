@@ -1,0 +1,63 @@
+RewriteEngine On
+
+# Главная панели
+RewriteRule ^login$ login.php [L,QSA]
+RewriteRule ^register$ register.php [L,QSA]
+RewriteRule ^logout$ logout.php [L,QSA]
+
+# Пользовательские страницы
+RewriteRule ^dashboard$ dashboard.php [L,QSA]
+RewriteRule ^profile$ profile.php [L,QSA]
+RewriteRule ^my_orders$ my_orders.php [L,QSA]
+RewriteRule ^public_files$ public_files.php [L,QSA]
+RewriteRule ^project_view$ project_view.php [L,QSA]
+RewriteRule ^my_projects$ my_projects.php [L,QSA]
+RewriteRule ^manage_project$ manage_project.php [L,QSA]
+RewriteRule ^edit_my_project$ edit_my_project.php [L,QSA]
+RewriteRule ^all_projects$ all_projects.php [L,QSA]
+
+# Административные страницы
+RewriteRule ^admin_projects$ admin_projects.php [L,QSA]
+RewriteRule ^admin_applications$ admin_applications.php [L,QSA]
+RewriteRule ^admin_clan_applications$ admin_clan_applications.php [L,QSA]
+RewriteRule ^admin_users$ admin_users.php [L,QSA]
+RewriteRule ^admin_public_files$ admin_public_files.php [L,QSA]
+RewriteRule ^admin_gallery$ admin_gallery.php [L,QSA]
+RewriteRule ^admin_housing$ admin_housing.php [L,QSA]
+RewriteRule ^admin_settings$ admin_settings.php [L]
+RewriteRule ^passport$ passport.php [L]
+RewriteRule ^admin_passports$ admin_passports.php [L]
+RewriteRule ^admin_passport_edit$ admin_passport_edit.php [L,QSA]
+RewriteRule ^admin_support$ admin_support.php [L,QSA]
+RewriteRule ^admin_user_projects$ admin_user_projects.php [L,QSA]
+RewriteRule ^admin_bot_settings$ admin_bot_settings.php [L,QSA]
+
+# Жильё
+RewriteRule ^housing$ housing.php [L,QSA]
+
+# Скачивание файлов проектов
+RewriteRule ^download$ download.php [L,QSA]
+RewriteRule ^download_raw$ download_raw.php [L,QSA]
+
+# ===== ДОБАВЛЕННОЕ ПРАВИЛО ДЛЯ ПАПКИ panel =====
+# Если запрос начинается с panel/ и не является существующим файлом/директорией,
+# перенаправляем на соответствующий .php в корне
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^panel/([a-zA-Z_]+)$ /$1.php [L,QSA]
+
+# Разрешаем прямые вызовы .php (не блокируем)
+
+# Гарантированная отдача бинарных файлов без обработки PHP и сжатия
+<FilesMatch "\.(litematic|schematic|schem|nbt|mcstructure|zip|rar|7z)$">
+    SetHandler default-handler
+    Header unset Content-Type
+    Header unset Content-Encoding
+    Header set Content-Disposition "attachment"
+    Header set X-Content-Type-Options "nosniff"
+</FilesMatch>
+
+# Отключаем сжатие для папки uploads
+<IfModule mod_deflate.c>
+    SetEnvIfNoCase Request_URI "^/uploads/" no-gzip dont-vary
+</IfModule>
